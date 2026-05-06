@@ -1,0 +1,22 @@
+{
+  "input": {
+    "scope_item": "J445",
+    "gap_type": "DEACTIVATED",
+    "severity": "H",
+    "score": 86,
+    "custom_field_excess": 0,
+    "custom_code_count": 0,
+    "scope_active": false,
+    "standard_scope_available": true,
+    "customer_name": ""
+  },
+  "output": {
+    "recommended_action": "ACTIVATE_SCOPE_ITEM",
+    "confidence": 0.9582,
+    "rationale": "RULE_DEACTIVATED_SCOPE_ACTIVATE_v1: deactivated scope item J445 should be activated to restore standard capability.",
+    "evidence_refs": [
+      "RULE_DEACTIVATED_SCOPE_ACTIVATE_v1",
+      "RULE_DEACTIVATED_REQUIRED_SCOPE_v1"
+    ]
+  }
+}

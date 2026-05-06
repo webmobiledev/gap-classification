@@ -1,0 +1,22 @@
+{
+  "input": {
+    "scope_item": "J145",
+    "gap_type": "MISSING",
+    "severity": "H",
+    "score": 92,
+    "custom_field_excess": 0,
+    "custom_code_count": 0,
+    "scope_active": false,
+    "standard_scope_available": true,
+    "customer_name": "ACME Corp"
+  },
+  "output": {
+    "recommended_action": "USE_STANDARD_SCOPE_ITEM",
+    "confidence": 0.9532,
+    "rationale": "RULE_MISSING_SCOPE_STANDARD_v1: scope item J145 is missing and a standard scope alternative is available.",
+    "evidence_refs": [
+      "RULE_MISSING_SCOPE_STANDARD_v1",
+      "RULE_MISSING_HIGH_SCORE_STANDARD_v1"
+    ]
+  }
+}

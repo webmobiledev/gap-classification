@@ -1,0 +1,22 @@
+{
+  "input": {
+    "scope_item": "J245",
+    "gap_type": "EXTRA_CUSTOM",
+    "severity": "H",
+    "score": 78,
+    "custom_field_excess": 5,
+    "custom_code_count": 0,
+    "scope_active": true,
+    "standard_scope_available": true,
+    "customer_name": ""
+  },
+  "output": {
+    "recommended_action": "REDUCE_CUSTOM_FIELDS",
+    "confidence": 0.9992,
+    "rationale": "RULE_EXTRA_CUSTOM_FIELDS_v1: EXTRA_CUSTOM on J245 exceeds the custom-field policy and should be reduced.",
+    "evidence_refs": [
+      "RULE_EXTRA_CUSTOM_FIELDS_v1",
+      "RULE_EXTRA_CUSTOM_HIGH_SEVERITY_v1"
+    ]
+  }
+}

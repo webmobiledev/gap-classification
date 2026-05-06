@@ -1,0 +1,92 @@
+{
+  "rules": [
+    {
+      "id": "RULE_MISSING_SCOPE_STANDARD_v1",
+      "action": "USE_STANDARD_SCOPE_ITEM",
+      "description": "Missing scope item with standard alternative should be adopted rather than redesigned.",
+      "rationale_template": "{rule_id}: scope item {scope_item} is missing and a standard scope alternative is available.",
+      "priority": 10,
+      "when": { "gap_type": "MISSING", "standard_scope_available": true, "min_score": 80 }
+    },
+    {
+      "id": "RULE_MISSING_HIGH_SCORE_STANDARD_v1",
+      "action": "USE_STANDARD_SCOPE_ITEM",
+      "description": "High-scoring missing scope items should stay within standard scope.",
+      "rationale_template": "{rule_id}: score {score} indicates a high-value missing scope item suited to standard adoption.",
+      "priority": 20,
+      "when": { "gap_type": "MISSING", "severity_in": ["H", "M"], "standard_scope_available": true }
+    },
+    {
+      "id": "RULE_EXTRA_CUSTOM_FIELDS_v1",
+      "action": "REDUCE_CUSTOM_FIELDS",
+      "description": "Excess custom fields should be reduced when they exceed policy.",
+      "rationale_template": "{rule_id}: {gap_type} on {scope_item} exceeds the custom-field policy and should be reduced.",
+      "priority": 10,
+      "when": { "gap_type": "EXTRA_CUSTOM", "min_custom_field_excess": 2 }
+    },
+    {
+      "id": "RULE_EXTRA_CUSTOM_HIGH_SEVERITY_v1",
+      "action": "REDUCE_CUSTOM_FIELDS",
+      "description": "High-severity custom field proliferation needs explicit reduction.",
+      "rationale_template": "{rule_id}: high-severity custom field growth on {scope_item} warrants reduction.",
+      "priority": 20,
+      "when": { "gap_type": "EXTRA_CUSTOM", "severity_in": ["H"], "min_custom_field_excess": 4 }
+    },
+    {
+      "id": "RULE_CUSTOM_CODE_MIGRATE_BADI_v1",
+      "action": "MIGRATE_USER_EXIT_TO_BADI",
+      "description": "Custom code risk should migrate to released enhancement spots.",
+      "rationale_template": "{rule_id}: custom code risk on {scope_item} should move from classic exits to a released BAdI pattern.",
+      "priority": 10,
+      "when": { "gap_type": "CUSTOM_CODE_RISK", "min_custom_code_count": 2 }
+    },
+    {
+      "id": "RULE_CUSTOM_CODE_HIGH_RISK_v1",
+      "action": "MIGRATE_USER_EXIT_TO_BADI",
+      "description": "High custom-code concentration should be modernized to BAdIs.",
+      "rationale_template": "{rule_id}: score {score} and custom code volume indicate migration to BAdI is the safer path.",
+      "priority": 20,
+      "when": { "gap_type": "CUSTOM_CODE_RISK", "severity_in": ["H"], "min_custom_code_count": 5 }
+    },
+    {
+      "id": "RULE_DEACTIVATED_SCOPE_ACTIVATE_v1",
+      "action": "ACTIVATE_SCOPE_ITEM",
+      "description": "Deactivated scope items should be reactivated when standard scope still applies.",
+      "rationale_template": "{rule_id}: deactivated scope item {scope_item} should be activated to restore standard capability.",
+      "priority": 10,
+      "when": { "gap_type": "DEACTIVATED", "severity_in": ["H", "M"], "min_score": 70 }
+    },
+    {
+      "id": "RULE_DEACTIVATED_REQUIRED_SCOPE_v1",
+      "action": "ACTIVATE_SCOPE_ITEM",
+      "description": "High-value deactivated items should be re-enabled instead of rebuilt.",
+      "rationale_template": "{rule_id}: score {score} supports reactivation over redesign for {scope_item}.",
+      "priority": 20,
+      "when": { "gap_type": "DEACTIVATED", "min_score": 82 }
+    },
+    {
+      "id": "RULE_LOW_CONFIDENCE_MANUAL_v1",
+      "action": "MANUAL_REVIEW",
+      "description": "Low-confidence predictions must be reviewed by a human.",
+      "rationale_template": "{rule_id}: the model confidence is too low to produce a grounded automated recommendation.",
+      "priority": 10,
+      "when": { "max_score": 100 }
+    },
+    {
+      "id": "RULE_UNKNOWN_PATTERN_MANUAL_v1",
+      "action": "MANUAL_REVIEW",
+      "description": "Unknown or unsupported patterns must be routed to manual review.",
+      "rationale_template": "{rule_id}: no grounded precedent or rule match exists for this gap pattern.",
+      "priority": 20,
+      "when": { "max_score": 100 }
+    },
+    {
+      "id": "RULE_GUARDRAIL_REJECT_v1",
+      "action": "MANUAL_REVIEW",
+      "description": "Guardrail rejected an invalid recommendation candidate.",
+      "rationale_template": "{rule_id}: the generated recommendation failed guardrail validation and was replaced with manual review.",
+      "priority": 30,
+      "when": { "max_score": 100 }
+    }
+  ]
+}

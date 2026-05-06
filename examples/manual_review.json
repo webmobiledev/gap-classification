@@ -1,0 +1,22 @@
+{
+  "input": {
+    "scope_item": "J545",
+    "gap_type": "UNKNOWN",
+    "severity": "L",
+    "score": 39,
+    "custom_field_excess": 0,
+    "custom_code_count": 0,
+    "scope_active": true,
+    "standard_scope_available": false,
+    "customer_name": "Initech"
+  },
+  "output": {
+    "recommended_action": "MANUAL_REVIEW",
+    "confidence": 1.0,
+    "rationale": "RULE_LOW_CONFIDENCE_MANUAL_v1: the model confidence is too low to produce a grounded automated recommendation.",
+    "evidence_refs": [
+      "RULE_LOW_CONFIDENCE_MANUAL_v1",
+      "RULE_UNKNOWN_PATTERN_MANUAL_v1"
+    ]
+  }
+}

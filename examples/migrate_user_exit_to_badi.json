@@ -1,0 +1,22 @@
+{
+  "input": {
+    "scope_item": "J345",
+    "gap_type": "CUSTOM_CODE_RISK",
+    "severity": "H",
+    "score": 91,
+    "custom_field_excess": 0,
+    "custom_code_count": 6,
+    "scope_active": true,
+    "standard_scope_available": true,
+    "customer_name": "Globex"
+  },
+  "output": {
+    "recommended_action": "MIGRATE_USER_EXIT_TO_BADI",
+    "confidence": 0.9997,
+    "rationale": "RULE_CUSTOM_CODE_MIGRATE_BADI_v1: custom code risk on J345 should move from classic exits to a released BAdI pattern.",
+    "evidence_refs": [
+      "RULE_CUSTOM_CODE_MIGRATE_BADI_v1",
+      "RULE_CUSTOM_CODE_HIGH_RISK_v1"
+    ]
+  }
+}
